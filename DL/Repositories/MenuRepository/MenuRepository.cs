@@ -87,7 +87,7 @@ namespace DL.Repositories.MenuRepository
             var entity = await _context.Set<m_Menu>().FirstOrDefaultAsync(m => m.Guid == guid);
             if (entity == null) return false;
 
-            _context.Set<m_Menu>().Remove(entity);
+            entity.IsActive = 2;
             return await _context.SaveChangesAsync() > 0;
         }
 

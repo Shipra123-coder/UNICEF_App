@@ -87,23 +87,21 @@
     },
 
     loadCoverPagesBySector: function () {
-
         var SectorId = $('#hiddenSectorId').val();
-
         $.ajax({
             url: `/Home/GetCoverPagesBySector?sectorId=${SectorId}`,
             type: 'GET',
             success: function (response) {
 
-                // Dynamic Count
-                $('#practiceCount').text(`${response.length} Results Found`);
-
-                let html = '';
-
                 if (response && response.length > 0) {
 
-                    $.each(response, function (i, item) {
+                    // Show section & heading only when at least 1 record exists
+                    $('#bestPracticeSection').removeClass('d-none');
+                    $('#practiceCount').text(`${response.length} Results Found`);
 
+                    let html = '';
+
+                    $.each(response, function (i, item) {
                         html += `
                     <div class="col-lg-4 col-md-6">
                         <div class="practice-card">
@@ -144,29 +142,20 @@
                         </div>
                     </div>`;
                     });
+
+                    $('#coverPageContainer').html(html);
                 }
                 else {
-
-                    html = `
-                <div class="col-12">
-                    <div class="alert alert-info text-center">
-                        No Best Practices Found.
-                    </div>
-                </div>`;
+                    // Hide entire section including "Best Practices" heading when no records found
+                    $('#coverPageContainer').empty();
+                    $('#practiceCount').text('');
+                    $('#bestPracticeSection').addClass('d-none');
                 }
-
-                $('#coverPageContainer').html(html);
             },
 
             error: function () {
-
-                $('#coverPageContainer').html(`
-                <div class="col-12">
-                    <div class="alert alert-danger text-center">
-                        Failed to load data.
-                    </div>
-                </div>
-            `);
+                $('#coverPageContainer').empty();
+                $('#bestPracticeSection').addClass('d-none');
             }
         });
     },
@@ -309,12 +298,13 @@
             type: 'GET',
             success: function (response) {
 
-                // Dynamic Count
-                $('#practiceCount').text(`${response.length} Results Found`);
-
-                let html = '';
-
                 if (response && response.length > 0) {
+
+                    // Show section & heading only when at least 1 record exists
+                    $('#bestPracticeSection').removeClass('d-none');
+                    $('#practiceCount').text(`${response.length} Results Found`);
+
+                    let html = '';
 
                     $.each(response, function (i, item) {
 
@@ -358,29 +348,21 @@
                         </div>
                     </div>`;
                     });
+
+                    $('#coverPageContainer').html(html);
                 }
                 else {
-
-                    html = `
-                <div class="col-12">
-                    <div class="alert alert-info text-center">
-                        No Best Practices Found.
-                    </div>
-                </div>`;
+                    // Hide entire section including "Best Practices" heading when no records found
+                    $('#coverPageContainer').empty();
+                    $('#practiceCount').text('');
+                    $('#bestPracticeSection').addClass('d-none');
                 }
-
-                $('#coverPageContainer').html(html);
             },
 
             error: function () {
-
-                $('#coverPageContainer').html(`
-                <div class="col-12">
-                    <div class="alert alert-danger text-center">
-                        Failed to load data.
-                    </div>
-                </div>
-            `);
+                $('#coverPageContainer').empty();
+                $('#practiceCount').text('');
+                $('#bestPracticeSection').addClass('d-none');
             }
         });
     },
@@ -406,7 +388,7 @@
                     html += `
                     <div class="col">
                         <div class="category-card h-100">
-                            <img src="/public/img/DepartmentIcon/${imageName}.png"
+                            <img src="${item.logoUrl}"
                                  class="img-fluid mb-3"
                                  style="height:100px;"
                                  onerror="this.src='/public/img/DepartmentIcon/default.png';">

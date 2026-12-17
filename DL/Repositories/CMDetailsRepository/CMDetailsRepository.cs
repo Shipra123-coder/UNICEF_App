@@ -72,7 +72,7 @@ namespace DL.Repositories.CMDetailsRepository
 
             if (entity == null) return false;
 
-            _context.Set<mst_CMDetails>().Remove(entity);
+            entity.IsActive = 2;
             return await _context.SaveChangesAsync() > 0;
         }
 

@@ -101,6 +101,7 @@ namespace MO.Login
             public int? groupId { get; set; }
             public int? FinancialYear { get; set; }
             public string? FinancialYeartext { get; set; }
+            public string? EntityDisplayName { get; set; }
         }
 
         public class userData

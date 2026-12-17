@@ -47,7 +47,7 @@ builder.Services.AddAntiforgery(options =>
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Cookie.HttpOnly = true;
-    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
     options.Cookie.SameSite = SameSiteMode.Strict;
     // Strict SameSite policy to prevent CSRF via cross-site cookies
     // Custom cookie name (optional)
@@ -91,7 +91,7 @@ builder.Services.Configure<CookieTempDataProviderOptions>(options =>
 
     options.Cookie.HttpOnly = true;
 
-    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 
     options.Cookie.SameSite = SameSiteMode.Strict;
 
@@ -124,8 +124,6 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-// 🌟 1. स्टेटिक फाइल्स को सबसे ऊपर रखें (सिक्योरिटी हेडर क्लीनअप के साथ)
 app.UseStaticFiles(new StaticFileOptions
 {
     OnPrepareResponse = ctx =>
@@ -142,24 +140,13 @@ app.UseStaticFiles(new StaticFileOptions
         headers["Content-Security-Policy"] = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self';require-trusted-types-for 'script';trusted-types default;";
     }
 });
-
-// 🌟 2. सिक्योरिटी और राउटिंग को पहले लोड करें
 app.UseMiddleware<SecurityHeadersMiddleware>();
 app.UseRouting();
 app.UseSession();
-// 🌟 3. ऑथेंटिकेशन और सेशन को राउटिंग के ठीक बाद रखें
 app.UseAuthentication();
 app.UseAuthorization();
-
-
-// 🌟 4. कस्टम एक्सेस डिनाइड को ऑथेंटिकेशन के नीचे रखें
 app.UseMiddleware<AccessDeniedMiddleware>();
-
-// 🌟 5. सबसे महत्वपूर्ण सुधार: स्टेटस कोड रीडायरेक्ट को राउटिंग और ऑथेंटिकेशन के बाद रखें
-// ताकि एरर पेज के पाथ (/StatusError/404) को राउटिंग इंजन आसानी से पहचान सके
 app.UseStatusCodePagesWithRedirects("/StatusError/{0}");
-
-// 6. एंडपॉइंट्स मैपिंग
 app.UseEndpoints(endpoints =>
 {
     endpoints.MapControllerRoute(

@@ -77,7 +77,7 @@ namespace DL.Repositories.Department
 
             if (entity == null) return false;
 
-            _context.Set<mst_Departments>().Remove(entity);
+            entity.Status = 2;
             return await _context.SaveChangesAsync() > 0;
         }
 

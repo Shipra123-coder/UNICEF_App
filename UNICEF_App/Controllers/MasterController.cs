@@ -92,11 +92,11 @@ namespace UNICEF_App.Controllers
         [Route("Master/DDL_Department")]
         public async Task<IActionResult> DDL_Department()
         {
-            if (!User.Identity.IsAuthenticated)
-            {
-                // Handle the case where the user is not authenticated
-                return Unauthorized(); // Returns a 401 Unauthorized response
-            }
+            //if (!User.Identity.IsAuthenticated)
+            //{
+            //    // Handle the case where the user is not authenticated
+            //    return Unauthorized(); // Returns a 401 Unauthorized response
+            //}
             var userid = User.FindFirst("UserId")?.Value;
             return Json(await _iCommon.DDL_DepartmentAsync(userid));
         }

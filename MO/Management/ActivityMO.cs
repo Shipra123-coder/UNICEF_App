@@ -119,7 +119,7 @@ namespace MO.Management
     public class DepartmentMapList
     {
         public int DepartmentId { get; set; }
-        public string DepartmentName { get; set; }
+        public string? DepartmentName { get; set; }
         public bool IsNodal { get; set; }
     }
 

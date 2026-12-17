@@ -143,6 +143,7 @@
         var isAuthenticated = user.Identity.IsAuthenticated;
         var district = user.FindFirst("DistrictName")?.Value;
         var name = user.FindFirst("UserName")?.Value;
+        var displayname = user.FindFirst("DisplayName")?.Value;
         var role = user.FindFirst("Role")?.Value;
         var Fytext = user.FindFirst("Financialtext")?.Value;
         var Fy = user.FindFirst("FinancialYear")?.Value;
@@ -274,7 +275,7 @@
                 <img src="~/vertical/assets/images/avatars/avatar-admin.png" class="user-img" alt="user avatar">
             </div>
             <div b-cuxf7clalm="" class="user-info">
-                <p b-cuxf7clalm="" class="user-name mb-0">@name</p>
+                <p b-cuxf7clalm="" class="user-name mb-0">@displayname</p>
                 <p b-cuxf7clalm="" class="designattion mb-0">@role  @(!string.IsNullOrEmpty(agencyCode) ? (" - " + agencyCode) : "")</p>
             </div>
             <div class="toggle-icon ms-auto">

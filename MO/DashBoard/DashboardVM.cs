@@ -50,6 +50,28 @@ namespace MO.DashBoard
         public int PillarCount { get; set; }
         public int SubPillarCount { get; set; }
     }
+    public class SectorMasterModel
+    {
+        public int DepartmentId { get; set; }
+
+        public Guid Guid { get; set; }
+
+        public string DepartmentName { get; set; }
+
+        public string DepartmentCode { get; set; }
+
+        public string Description { get; set; }
+
+        public string HeadOfDepartment { get; set; }
+
+        public string Email { get; set; }
+
+        public string Phone { get; set; }
+
+        public string Address { get; set; }
+        public string LogoUrl { get; set; }
+
+    }
     #endregion
 
     #region Agency
@@ -435,6 +457,28 @@ namespace MO.DashBoard
         public string AssociatedSubThemes { get; set; }
         public string AgencyName { get; set; }
         public string ActivityStatus { get; set; }
+    }
+    #endregion
+
+    #region DES Report ALL
+    public class DashboardFilterRequest
+    {
+        public int? AgencyId { get; set; }
+        public int? DepartmentId { get; set; }
+        public int? SectorId { get; set; }
+    }
+    public class DashboardCountResponse
+    {
+        public int ActivityCount { get; set; }
+        public int DepartmentCount { get; set; }
+        public int AgencyCount { get; set; }
+        public int SectorCount { get; set; }
+        public int GoalCount { get; set; }
+        public int TargetCount { get; set; }
+        public int PillarCount { get; set; }
+        public int SubPillarCount { get; set; }
+        public int TaskCount { get; set; }
+        public int BestPracticeCount { get; set; }
     }
     #endregion
 }

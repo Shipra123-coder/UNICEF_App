@@ -53,7 +53,7 @@ namespace DL.Repositories.UserLevel
             var entity = await _context.m_UserLevel.FindAsync(id);
             if (entity == null) return false;
 
-            _context.m_UserLevel.Remove(entity);
+            //entity.ac = 2;
             return await _context.SaveChangesAsync() > 0;
         }
     }

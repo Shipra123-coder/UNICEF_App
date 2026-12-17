@@ -438,9 +438,9 @@ var printAgencyReport = {
         var notStarted = Number(counts.notStarted) || 0;
         var ongoing = Number(counts.ongoing) || 0;
 
-        var chartData = [completed, discontinued, notStarted, ongoing];
-        var labels = ['Completed', 'Discontinued', 'Not Started', 'Ongoing'];
-        var colors = ['#2563eb', '#64748b', '#ef4444', '#22c55e'];
+        var chartData = [ongoing, completed, notStarted, discontinued];
+        var labels = ['Ongoing', 'Completed', 'Not Started', 'Discontinued'];
+        var colors = ['#22c55e', '#2563eb', '#ef4444', '#64748b'];
 
         const centerTextPlugin = {
             id: 'agencyCenterTextPlugin',

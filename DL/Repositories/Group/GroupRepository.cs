@@ -65,7 +65,7 @@ namespace DL.Repositories.Group
             var entity = await _context.Set<m_group>().FirstOrDefaultAsync(g => g.Guid == guid);
             if (entity == null) return false;
 
-            _context.Set<m_group>().Remove(entity);
+            entity.IsActive = 2;
             return await _context.SaveChangesAsync() > 0;
         }
 
