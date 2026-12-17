@@ -1,5 +1,6 @@
 ﻿using BL.Dashboard;
 using BL.Services.ContactBL;
+using BL.Services.UNSector;
 using Microsoft.AspNetCore.Mvc;
 using MO.DashBoard;
 using MO.Entities;
@@ -16,11 +17,13 @@ namespace UNICEF_App.Controllers
         private readonly ILogger<HomeController> _logger;
         private readonly IDashboard _iDashboard;
         private readonly IContactBL _iContactBL;
-        public HomeController(ILogger<HomeController> logger,IDashboard iDashboard,IContactBL iContactBL)
+        private readonly IUNSectorBL _iUNSectorBL;
+        public HomeController(ILogger<HomeController> logger,IDashboard iDashboard,IContactBL iContactBL,IUNSectorBL iUNSectorBL)
         {
             _logger = logger;
             _iDashboard =iDashboard;
             _iContactBL = iContactBL;
+            _iUNSectorBL= iUNSectorBL;
         }
         public IActionResult Index()
         {
@@ -130,6 +133,17 @@ namespace UNICEF_App.Controllers
             var data = await _iDashboard.GetDepartmentList();
             return Json(data);
         }
+
+        [HttpGet]
+        public async Task<JsonResult> GetSectorList()
+        {
+            var data = await _iUNSectorBL.GetAllUNSectorsAsync();
+            // Sirf IsActive == true wale sectors filter karein
+            var activeSectors = data?.Where(x => x.IsActive == 1).ToList();
+
+            return Json(activeSectors);
+        }
+
         public async Task<IActionResult> DepartmentStatus(int deptId)
         {
             var model = await _iDashboard.GetDashboardCountByDept(deptId);
@@ -238,7 +252,6 @@ namespace UNICEF_App.Controllers
 
             return Json(result);
         }
-
         #endregion
 
         #region ContactUs
@@ -297,7 +310,6 @@ namespace UNICEF_App.Controllers
             //model.SectorId = sectorId;
             return View(model);
         }
-
         #region Viksit Rajasthan
 
         #endregion

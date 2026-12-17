@@ -150,6 +150,66 @@ namespace BL.Report
             var jsonResult = sb.ToString();
             return string.IsNullOrEmpty(jsonResult) ? "[]" : jsonResult;
         }
+        
+        public async Task<DashboardCountResponse> GetAllCountsWithFilters(string? deptId, string? agencyId, string? sectorId, string activityGuid = null)
+        {
+            var parameters = new List<SqlParameter>
+            {
+                new SqlParameter("@Action", "GetAllCountsWithFilters"),
+                new SqlParameter("@AgencyId", agencyId),
+                new SqlParameter("@DepartmentId", deptId),
+                new SqlParameter("@SectorId", sectorId)
+            };
+
+            var ds = await _iSql.ExecuteProcedure(
+                "SP_ManageDashboard",
+                parameters.ToArray());
+
+            if (ds == null || ds.Tables.Count == 0 || ds.Tables[0].Rows.Count == 0)
+                return null;
+
+            DataRow row = ds.Tables[0].Rows[0];
+
+            return new DashboardCountResponse
+            {                
+
+                ActivityCount = row["ActivityCount"] != DBNull.Value
+                            ? Convert.ToInt32(row["ActivityCount"])
+                            : 0,
+                DepartmentCount = row["DepartmentCount"] != DBNull.Value
+                            ? Convert.ToInt32(row["DepartmentCount"])
+                            : 0,
+                AgencyCount = row["AgencyCount"] != DBNull.Value
+                            ? Convert.ToInt32(row["AgencyCount"])
+                            : 0,
+
+                SectorCount = row["SectorCount"] != DBNull.Value
+                            ? Convert.ToInt32(row["SectorCount"])
+                            : 0,
+
+                GoalCount = row["GoalCount"] != DBNull.Value
+                            ? Convert.ToInt32(row["GoalCount"])
+                            : 0,
+                TargetCount = row["TargetCount"] != DBNull.Value
+                            ? Convert.ToInt32(row["TargetCount"])
+                            : 0,
+
+                PillarCount = row["PillarCount"] != DBNull.Value
+                            ? Convert.ToInt32(row["PillarCount"])
+                            : 0,
+                SubPillarCount = row["SubPillarCount"] != DBNull.Value
+                            ? Convert.ToInt32(row["SubPillarCount"])
+                            : 0,
+
+                TaskCount = row["TaskCount"] != DBNull.Value
+                            ? Convert.ToInt32(row["TaskCount"])
+                            : 0,
+
+                BestPracticeCount = row["BestPracticeCount"] != DBNull.Value
+                            ? Convert.ToInt32(row["BestPracticeCount"])
+                            : 0
+            };
+        }
         #endregion
 
         #region Agency Login Report

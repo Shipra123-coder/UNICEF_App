@@ -17,6 +17,8 @@ namespace BL.Report
 
         #region All Reports Department Login
         Task<string> ReportAnalize(string departmentId,string agencyId,string sectorId, string activityGuid = null);
+
+        Task<DashboardCountResponse> GetAllCountsWithFilters(string? deptId, string? agencyId, string? sectorId, string activityGuid = null);
         #endregion
 
         #region Agency Login Reports

@@ -554,6 +554,8 @@ namespace UNICEF_App.Controllers
                 pillars = await _iManageActivity.GetPillarMappingAsync(guid),
                 natureofsupport = await _iManageActivity.GetNatureOfSupportMappingAsync(guid)
             };
+            var str = JsonConvert.SerializeObject(data, Formatting.Indented);
+            //return Content(str, "application/json");
             return Json(data);
         }
         public async Task<IActionResult> ActivityLand(string guid)

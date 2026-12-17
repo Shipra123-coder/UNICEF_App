@@ -75,7 +75,7 @@ namespace DL.Repositories.SubNatureOfSupportRepository
             var entity = await _context.Set<mst_SubNatureOfSupport>().FindAsync(id);
             if (entity == null) return false;
 
-            _context.Set<mst_SubNatureOfSupport>().Remove(entity);
+            entity.IsActive = false;
             return await _context.SaveChangesAsync() > 0;
         }
 

@@ -60,7 +60,7 @@ namespace DL.Repositories.UNSector
             var entity = await _context.Set<mst_UNSector>().FindAsync(id);
             if (entity == null) return false;
 
-            _context.Set<mst_UNSector>().Remove(entity);
+            entity.IsActive = 2;
             return await _context.SaveChangesAsync() > 0;
         }
 

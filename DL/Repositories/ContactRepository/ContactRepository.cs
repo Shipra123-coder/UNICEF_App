@@ -102,7 +102,7 @@ namespace DL.Repositories.ContactRepository
 
             if (entity == null) return false;
 
-            _context.Set<mst_ContactMaster>().Remove(entity);
+            entity.IsActive = 2;
             return await _context.SaveChangesAsync() > 0;
         }
 

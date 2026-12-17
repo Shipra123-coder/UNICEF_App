@@ -67,7 +67,7 @@ namespace DL.Repositories.Agency
             var entity = await _context.Set<mst_Agency>().FirstOrDefaultAsync(a => a.Guid == guid);
             if (entity == null) return false;
 
-            _context.Set<mst_Agency>().Remove(entity);
+            entity.Status = 2;
             return await _context.SaveChangesAsync() > 0;
         }
 

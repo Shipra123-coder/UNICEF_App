@@ -64,7 +64,7 @@ namespace DL.Repositories.ThemeRepository
             var entity = await _context.Set<mst_Pillar>().FindAsync(id);
             if (entity == null) return false;
 
-            _context.Set<mst_Pillar>().Remove(entity);
+            entity.Status = 2;
             return await _context.SaveChangesAsync() > 0;
         }
 

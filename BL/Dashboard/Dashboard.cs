@@ -1036,9 +1036,9 @@ namespace BL.Dashboard
         public async Task<List<DepartmentChartModel>> GetDepartmentChartData()
         {
             var parameters = new List<SqlParameter>
-    {
-        new SqlParameter("@Action", "GetDepartmentChartData")
-    };
+            {
+                new SqlParameter("@Action", "GetDepartmentChartData")
+            };
 
             var ds = await _iSql.ExecuteProcedure(
                 "SP_ManageActivityList",
@@ -1281,5 +1281,6 @@ namespace BL.Dashboard
 
             return model;
         }
+     
     }
 }

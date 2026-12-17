@@ -77,7 +77,7 @@ namespace DL.Repositories.SubThemes
             var entity = await _context.Set<mst_Sector>().FindAsync(sectorId);
             if (entity == null) return false;
 
-            _context.Set<mst_Sector>().Remove(entity);
+            entity.Status = 2;
             return await _context.SaveChangesAsync() > 0;
         }
 

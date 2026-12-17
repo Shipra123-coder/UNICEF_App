@@ -1,273 +1,231 @@
-﻿var actdetail = {
-    loadFullData: function (guid) {       
+﻿document.addEventListener('DOMContentLoaded', function () {
+    const guid = $('#ActivityGuid').val();
+    if (guid) {
+        actdetail.loadFullData(guid);
+    }
+});
+
+const actdetail = {
+    loadFullData: function (guid) {
         $.ajax({
             url: '/Management/GetFullData',
             type: 'GET',
             data: { guid: guid },
-
             success: function (res) {
-                actdetail.bindHeader(res.activity);
-                actdetail.bindDepartments(res.departments);
-                actdetail.bindGoals(res.goals);
-                actdetail.bindPillars(res.pillars);
-                actdetail.bindSubActivities(res.activity?.subActivities);
-                actdetail.bindSummary(res);
+                actdetail.renderActivityView(res);
             }
         });
     },
-    bindHeader: function (activity) {
 
-        $('.fw-bold.mb-1').text(`🌍 ${activity.activityName}`);
-        $('.text-muted').text(`Short Name: ${activity.shortName} | Created: ${actdetail.formatDate(activity.createdDate)}`);
-        $('.text-muted1').text(`Description : ${activity.description}`);
-
-    },
-    bindSummary: function (res) {
-
-        $('.stat-card:eq(0) h3').text(res.departments.length);
-        $('.stat-card:eq(1) h3').text(actdetail.getUniqueGoals(res.goals).length);
-        $('.stat-card:eq(2) h3').text(actdetail.getUniqueSectors(res.pillars).length);
-        $('.stat-card:eq(3) h3').text(actdetail.getUniquePillars(res.pillars).length);
-
+    getStatusClass: function (status) {
+        const s = (status || '').toLowerCase();
+        if (s.includes('completed')) return 'st-completed';
+        if (s.includes('partially')) return 'st-partial';
+        if (s.includes('delayed')) return 'st-delayed';
+        if (s.includes('on track')) return 'st-ontrack';
+        return '';
     },
 
-    getUniqueGoals: function (data) {
-        return [...new Set(data.map(x => x.goalId))];
-    },
+    formatGeo: function (geoList) {
+        if (!Array.isArray(geoList) || geoList.length === 0) return '-';
 
-    getUniquePillars: function (data) {
-        return [...new Set(data.map(x => x.pillarId))];
-    },
+        return geoList.map(g => {
+            const level = (g?.geoLevel || g?.GeoLevel || '').trim();
+            const district = g?.districtName || g?.DistrictName || '';
+            const block = g?.blockName || g?.BlockName || '';
+            const city = g?.cityName || g?.CityName || '';
 
-    getUniqueSectors: function (data) {
-        return [...new Set(data.map(x => x.sectorId))];
-    },
-    bindDepartments: function (data) {
-
-        let nodal = data.find(x => x.isNodal == 1);
-        let supporting = data.filter(x => x.isNodal == 0);
-
-        // Nodal
-        $('.nodal-dept-box span').text(nodal?.departmentName || 'N/A');
-
-        // Supporting
-        let html = '';
-        supporting.forEach(d => {
-            html += `<span class="badge bg-light text-dark border">${d.departmentName}</span>`;
-        });
-
-        $('#supportDeptContainer').html(html);
-    },
-    bindGoals: function (data) {
-
-        let grouped = {};
-
-        data.forEach(item => {
-
-            if (!grouped[item.goalId]) {
-                grouped[item.goalId] = {
-                    name: item.goalName,
-                    targets: []
-                };
+            if (level.toLowerCase() === 'state') {
+                return `<div class="geo-line"><strong>State:</strong> Entire State</div>`;
             }
+            if (level.toLowerCase() === 'district') {
+                return `<div class="geo-line"><strong>District:</strong> ${district || '-'}</div>`;
+            }
+            if (level.toLowerCase() === 'block') {
+                return `<div class="geo-line"><strong>Block:</strong> ${block || '-'} ${district ? `(${district})` : ''}</div>`;
+            }
+            if (level.toLowerCase() === 'city') {
+                return `<div class="geo-line"><strong>City:</strong> ${city || '-'} ${district ? `(${district})` : ''}</div>`;
+            }
+            return level ? `<div class="geo-line"><strong>${level}</strong></div>` : '';
+        }).filter(Boolean).join('') || '-';
+    },
 
-            grouped[item.goalId].targets.push(item.targetName);
-        });
+    renderActivityView: function (data) {
+        const act = data?.activity || {};
+        const departments = Array.isArray(data?.departments) ? data.departments : [];
+        const goals = Array.isArray(data?.goals) ? data.goals : [];
+        const pillars = Array.isArray(data?.pillars) ? data.pillars : [];
+        const natureofsupport = Array.isArray(data?.natureofsupport) ? data.natureofsupport : [];
+        const tasks = Array.isArray(act.directTasks || act.DirectTasks)
+            ? (act.directTasks || act.DirectTasks)
+            : [];
 
-        let html = '';
+        const nodalItem = departments.find(d => d?.isNodal ?? d?.IsNodal);
+        const nodalDept = nodalItem?.departmentName || nodalItem?.DepartmentName || 'None';
 
-        Object.keys(grouped).forEach((gId, index) => {
+        const assocDepts = departments
+            .filter(d => !(d?.isNodal ?? d?.IsNodal))
+            .map(d => d?.departmentName || d?.DepartmentName)
+            .filter(Boolean)
+            .join(', ') || 'None';
 
-            let goal = grouped[gId];
+        const uniqueGoals = [...new Set(
+            goals.map(g => g?.goalName || g?.GoalName).filter(Boolean)
+        )];
 
-            let targets = goal.targets.map(t =>
-                `<li class="list-group-item">${t}</li>`
-            ).join('');
+        const uniqueTargets = [...new Set(
+            goals.map(g => g?.targetName || g?.TargetName).filter(Boolean)
+        )];
 
-            html += `
-        <div class="accordion-item">
-            <h2 class="accordion-header">
-                <button class="accordion-button ${index !== 0 ? 'collapsed' : ''}"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#g${gId}">
-                    ${goal.name}
-                </button>
-            </h2>
+        const uniquePillars = [...new Set(
+            pillars.map(p => p?.pillarName || p?.PillarName).filter(Boolean)
+        )];
 
-            <div id="g${gId}" class="accordion-collapse collapse ${index === 0 ? 'show' : ''}">
-                <div class="accordion-body">
-                    <ul class="list-group">${targets}</ul>
-                </div>
+        const uniqueSectors = [...new Set(
+            pillars.map(p => p?.sectorName || p?.SectorName).filter(Boolean)
+        )];
+
+        const uniqueSupports = [...new Set(
+            natureofsupport.map(n => n?.supportName || n?.SupportName).filter(Boolean)
+        )];
+
+        const supportDetails = [...new Set(
+            natureofsupport.map(n => (n?.detailName || n?.DetailName || '').trim()).filter(Boolean)
+        )];
+
+        const taskRows = tasks.map((t, idx) => {
+            const tracking = t?.tracking || t?.Tracking || {};
+            const status = tracking.status || tracking.Status || '-';
+            const achievement = tracking.achievement ?? tracking.Achievement ?? tracking.achievementImpact ?? tracking.AchievementImpact ?? '-';
+            const remarks = tracking.remarks || tracking.Remarks || '-';
+            const geoList = t?.geoLevelList || t?.GeoLevelList || [];
+            // Associated Agencies bind karein
+            const agencies = t?.associatedAgencies || t?.AssociatedAgencies || [];
+            const agencyHtml = Array.isArray(agencies) && agencies.length > 0
+                ? `<div class="badge-wrap justify-content-center">${agencies
+                    .map(a => `<span class="act-badge act-badge-light">${a?.agencyName || a?.AgencyName || '-'}</span>`)
+                    .join('')}</div>`
+                : '-';
+
+            return `
+            <tr>
+                <td class="center"><strong>${idx + 1}</strong></td>
+                <td>${t?.taskDetailDescription || t?.TaskDetailDescription || t?.taskName || t?.TaskName || '-'}</td>
+                <td class="duration-cell">${t?.taskStartDate || t?.TaskStartDate || '-'}<br>to<br>${t?.taskEndDate || t?.TaskEndDate || '-'}</td>
+                <td class="center">${agencyHtml}</td>
+                <td class="center">
+                    <span class="task-status ${actdetail.getStatusClass(status)}">
+                        ${status}
+                    </span>
+                </td>
+                <td>${actdetail.formatGeo(geoList)}</td>
+                <td>${achievement}</td>
+                <td>${remarks}</td>
+            </tr>
+        `;
+        }).join('');
+
+        const html = `
+        <div class="activity-header-bar">
+            <div class="activity-header-title">
+                Activity : ${act.activityName || act.ActivityName || ''}
             </div>
-        </div>`;
-        });
+            <span class="status-pill-top">${act.activityStatus || act.ActivityStatus || 'Ongoing'}</span>
+        </div>
 
-        $('#goalAccordion').html(html);
-    },
-    bindPillars: function (data) {
-
-        let grouped = {};
-
-        data.forEach(item => {
-
-            if (!grouped[item.pillarId]) {
-                grouped[item.pillarId] = {
-                    name: item.pillarName,
-                    sectors: {}
-                };
-            }
-
-            if (!grouped[item.pillarId].sectors[item.sectorId]) {
-                grouped[item.pillarId].sectors[item.sectorId] = {
-                    name: item.sectorName,
-                    subsectors: []
-                };
-            }
-
-            grouped[item.pillarId].sectors[item.sectorId]
-                .subsectors.push(item.subSectorName);
-        });
-
-        let html = '';
-
-        Object.keys(grouped).forEach((pId, index) => {
-
-            let pillar = grouped[pId];
-
-            let sectorHtml = '';
-
-            Object.values(pillar.sectors).forEach(sec => {
-
-                let subs = sec.subsectors.map(s =>
-                    `<li class="list-group-item">${s}</li>`
-                ).join('');
-
-                sectorHtml += `
-            <div class="mb-3">
-                <div class="fw-bold text-primary">Sector: ${sec.name}</div>
-                <ul class="list-group">${subs}</ul>
-            </div>`;
-            });
-
-            html += `
-        <div class="accordion-item">
-            <h2 class="accordion-header">
-                <button class="accordion-button ${index !== 0 ? 'collapsed' : ''}"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#p${pId}">
-                    ${pillar.name}
-                </button>
-            </h2>
-
-            <div id="p${pId}" class="accordion-collapse collapse ${index === 0 ? 'show' : ''}">
-                <div class="accordion-body">
-                    ${sectorHtml}
-                </div>
-            </div>
-        </div>`;
-        });
-
-        $('#pillarAccordion').html(html);
-    },
-    bindSubActivities: function (data) {
-
-        if (!data) return;
-
-        let html = '';
-
-        data.forEach((sub, index) => {
-
-            let tasks = sub.tasks.map(t => {
-
-                let geoHtml = '';
-
-                if (t.geoLevelList && t.geoLevelList.length > 0) {
-
-                    geoHtml = t.geoLevelList.map(g => {
-
-                        let detail = '';
-
-                        // District
-                        if (g.districtName) {
-                            detail += `
-                    <span class="badge bg-primary me-1">
-                        District : ${g.districtName}
-                    </span>
-                `;
-                        }
-
-                        // Block
-                        if (g.blockName) {
-                            detail += `
-                    <span class="badge bg-success me-1">
-                        Block : ${g.blockName}
-                    </span>
-                `;
-                        }
-
-                        // City
-                        if (g.cityName) {
-                            detail += `
-                    <span class="badge bg-warning text-dark me-1">
-                        City : ${g.cityName}
-                    </span>
-                `;
-                        }
-
-                        return `
-                <div class="geo-level-box mt-2">                  
-
-                    <div>
-                        ${detail}
+        <table class="info-table">
+            <tr>
+                <td class="info-label">Description</td>
+                <td class="info-value" colspan="3">${act.description || act.Description || '-'}</td>
+            </tr>
+            <tr>
+                <td class="info-label">Nodal Department</td>
+                <td class="info-value">${nodalDept}</td>
+                <td class="info-label">Associated Depts</td>
+                <td class="info-value">${assocDepts}</td>
+            </tr>
+            <tr>
+                <td class="info-label">SDG Goals</td>
+                <td class="info-value">
+                    <div class="badge-wrap">
+                        ${uniqueGoals.length > 0
+                ? uniqueGoals.map(g => `<span class="act-badge act-badge-green">${g}</span>`).join('')
+                : '<span class="act-badge act-badge-light">None</span>'}
                     </div>
+                </td>
+                <td class="info-label">SDG Targets</td>
+                <td class="info-value">
+                    <div class="badge-wrap">
+                        ${uniqueTargets.length > 0
+                ? uniqueTargets.map(t => `<span class="act-badge act-badge-green">${String(t).split(':')[0].trim()}</span>`).join('')
+                : '<span class="act-badge act-badge-light">None</span>'}
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="info-label">Viksit Rajasthan Themes</td>
+                <td class="info-value">
+                    <div class="badge-wrap">
+                        ${uniquePillars.length > 0
+                ? uniquePillars.map(p => `<span class="act-badge act-badge-blue">${p}</span>`).join('')
+                : '<span class="act-badge act-badge-light">None</span>'}
+                    </div>
+                </td>
+                <td class="info-label">Viksit Rajasthan SubThemes</td>
+                <td class="info-value">
+                    <div class="badge-wrap">
+                        ${uniqueSectors.length > 0
+                ? uniqueSectors.map(s => `<span class="act-badge act-badge-grey">${s}</span>`).join('')
+                : '<span class="act-badge act-badge-light">None</span>'}
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="info-label">Nature of Support</td>
+                <td class="info-value">
+                    <div class="badge-wrap">
+                        ${uniqueSupports.length > 0
+                ? uniqueSupports.map(s => `<span class="act-badge act-badge-teal">${s}</span>`).join('')
+                : '<span class="act-badge act-badge-light">None</span>'}
+                    </div>
+                </td>
+                <td class="info-label">Support Details</td>
+                <td class="info-value">
+                    <div class="badge-wrap">
+                        ${supportDetails.length > 0
+                ? supportDetails.map(d => `<span class="act-badge act-badge-light">${d}</span>`).join('')
+                : '<span class="act-badge act-badge-light">None</span>'}
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="info-label">Activity Period</td>
+                <td class="info-value" colspan="3">${act.activityStartDate || act.ActivityStartDate || '-'} <strong>to</strong> ${act.activityEndDate || act.ActivityEndDate || '-'}</td>
+            </tr>
+        </table>
 
-                </div>
-            `;
-
-                    }).join('');
-                }
-
-                return `
-        <div class="border rounded p-3 mb-3 bg-light">
-
-            <div class="fw-bold mb-2">
-                ✔ ${t.taskName}
-            </div>
-
-            ${geoHtml}
-
+        <div class="table-responsive">
+            <table class="task-table">
+                <thead>
+                    <tr>
+                        <th class="center col-sno">S.No</th>
+                        <th class="col-task">Details of Task</th>
+                        <th class="center col-duration">Duration</th>
+                        <th class="center col-agency">Associated<br>Agency</th>
+                        <th class="center col-status">Status</th>
+                        <th class="col-geo">Geo Level Coverage</th>
+                        <th class="col-impact">Achievement/ Impact</th>
+                        <th class="col-remarks">Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${taskRows || '<tr><td colspan="8" class="center">No tasks found.</td></tr>'}
+                </tbody>
+            </table>
         </div>
     `;
 
-            }).join('');
-
-            html += `
-        <div class="accordion-item">
-            <h2 class="accordion-header">
-                <button class="accordion-button ${index !== 0 ? 'collapsed' : ''}"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#sub${index}">
-                    📁 ${sub.subActivityName}
-                    <span class="badge bg-primary ms-2">${sub.tasks.length} Tasks</span>
-                </button>
-            </h2>
-
-            <div id="sub${index}" class="accordion-collapse collapse ${index === 0 ? 'show' : ''}">
-                <div class="accordion-body">
-                    <ul class="task-list">${tasks}</ul>
-                </div>
-            </div>
-        </div>`;
-        });
-
-        $('#subActivityAccordion').html(html);
-    },
-    formatDate: function (dateStr) {
-        let d = new Date(dateStr);
-        return d.toLocaleDateString('en-GB', {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric'
-        });
-    },
-}
+        $('#activityContainer').html(html);
+    }
+};

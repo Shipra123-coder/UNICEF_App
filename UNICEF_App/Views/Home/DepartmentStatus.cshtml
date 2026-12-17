@@ -47,14 +47,14 @@
         font-weight: 600;
     }
 
-    .custom-breadcrumb a {
-        color: #fff;
-        text-decoration: none;
-    }
+        .custom-breadcrumb a {
+            color: #fff;
+            text-decoration: none;
+        }
 
-    .custom-breadcrumb a:hover {
-        color: #93c5fd;
-    }
+            .custom-breadcrumb a:hover {
+                color: #93c5fd;
+            }
 
     .top-row {
         display: flex;
@@ -96,7 +96,7 @@
         margin-top: 0px;
         /* max-width: 650px;*/
         color: #2c4b84;
-        line-height:1;
+        line-height: 1;
         font-size: 18px;
     }
 
@@ -186,7 +186,7 @@
     }
 </style>
 <style nonce="@nonce">
-    
+
 
     .dashboard-section {
         padding: 50px 60px;
@@ -751,122 +751,122 @@
     <input type="hidden" id="hiddenDeptId" value="@Model.DepartmentId" />
 
     @*<div class="overlay"></div>*@
-<div class="container-custom">
+    <div class="container-custom">
 
-    <div class="content-area">
-        <nav class="custom-breadcrumb">
-            <a asp-controller="Home" asp-action="Department">
-                <i class="fa fa-home"></i>
-            </a>
+        <div class="content-area">
+            <nav class="custom-breadcrumb">
+                <a asp-controller="Home" asp-action="Department">
+                    <i class="fa fa-home"></i>
+                </a>
 
-            <span class="separator">
-                <i class="fa fa-chevron-right"></i>
-            </span>
+                <span class="separator">
+                    <i class="fa fa-chevron-right"></i>
+                </span>
 
-            <span class="breadcrumb-title">
-                Department
-            </span>
-        </nav>
-        <div class="left-content">
-            <h1><strong></strong>@Model.DepartmentName</h1>
-            <p>
-                @Model.Description
-            </p>
+                <span class="breadcrumb-title">
+                    Department
+                </span>
+            </nav>
+            <div class="left-content">
+                <h1><strong></strong>@Model.DepartmentName</h1>
+                <p>
+                    @Model.Description
+                </p>
+            </div>
+        </div>
+
+        <div class="top-count-section">
+            <!-- Department -->
+            <div class="count-card card-blue countAgencyCard"
+                 data-departmentid="@Model.DepartmentId">
+                <div class="count-icon">🏛</div>
+                <div>
+                    <h2 id="departmentCount">
+                        @Model.AgencyCount
+                    </h2>
+
+                    <p>Agencies</p>
+                </div>
+            </div>
+            <!-- Sector -->
+            <div class="count-card card-green countSectorCard" data-departmentid="@Model.DepartmentId">
+                <div class="count-icon">🌐</div>
+                <div>
+                    <h2>@Model.SectorCount</h2>
+                    <p>Sectors</p>
+                </div>
+            </div>
+            <!-- Activity -->
+            <div class="count-card card-orange countActivityCard" data-departmentid="@Model.DepartmentId">
+                <div class="count-icon">📋</div>
+                <div>
+                    <h2>@Model.ActivityCount</h2>
+                    <p>Activities</p>
+                </div>
+            </div>
+            <!-- Task -->
+            <div class="count-card card-red">
+                <div class="count-icon">🗂</div>
+                <div>
+                    <h2>@Model.TaskCount</h2>
+                    <p>Tasks</p>
+                </div>
+            </div>
+            <!-- Best Practice -->
+            <div class="count-card card-purple">
+                <div class="count-icon">🏆</div>
+                <div>
+                    <h2>@Model.BestPracticeCount</h2>
+                    <p>Best Practices</p>
+                </div>
+            </div>
+
+            <div class="double-count-card card-indigo">
+                <div class="double-card-top">
+                    <div class="double-card-item">
+                        <div class="count-icon">📊</div>
+                        <div>
+                            <h2>@Model.GoalCount</h2>
+                            <p>Goals</p>
+                        </div>
+                    </div>
+                    <div class="double-card-divider"></div>
+                    <div class="double-card-item">
+                        <div class="count-icon">📑</div>
+                        <div>
+                            <h2>@Model.TargetCount</h2>
+                            <p>Targets</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="double-card-footer">
+                    SDGs
+                </div>
+            </div>
+            <div class="double-count-card card-red">
+                <div class="double-card-top">
+                    <div class="double-card-item">
+                        <div class="count-icon">📊</div>
+                        <div>
+                            <h2>@Model.PillarCount</h2>
+                            <p>Themes</p>
+                        </div>
+                    </div>
+                    <div class="double-card-divider"></div>
+                    <div class="double-card-item">
+                        <div class="count-icon">📑</div>
+                        <div>
+                            <h2>@Model.SubPillarCount</h2>
+                            <p>SubThemes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="double-card-footer">
+                    Viksit Rajasthan@2047
+                </div>
+            </div>
         </div>
     </div>
-
-    <div class="top-count-section">
-        <!-- Department -->
-        <div class="count-card card-blue countAgencyCard"
-             data-departmentid="@Model.DepartmentId">
-            <div class="count-icon">🏛</div>
-            <div>
-                <h2 id="departmentCount">
-                    @Model.AgencyCount
-                </h2>
-
-                <p>Agencies</p>
-            </div>
-        </div>
-        <!-- Sector -->
-        <div class="count-card card-green countSectorCard" data-departmentid="@Model.DepartmentId">
-            <div class="count-icon">🌐</div>
-            <div>
-                <h2>@Model.SectorCount</h2>
-                <p>Sectors</p>
-            </div>
-        </div>
-        <!-- Activity -->
-        <div class="count-card card-orange countActivityCard" data-departmentid="@Model.DepartmentId">
-            <div class="count-icon">📋</div>
-            <div>
-                <h2>@Model.ActivityCount</h2>
-                <p>Activities</p>
-            </div>
-        </div>
-        <!-- Task -->
-        <div class="count-card card-red">
-            <div class="count-icon">🗂</div>
-            <div>
-                <h2>@Model.TaskCount</h2>
-                <p>Tasks</p>
-            </div>
-        </div>
-        <!-- Best Practice -->
-        <div class="count-card card-purple">
-            <div class="count-icon">🏆</div>
-            <div>
-                <h2>@Model.BestPracticeCount</h2>
-                <p>Best Practices</p>
-            </div>
-        </div>
-
-        <div class="double-count-card card-indigo">
-            <div class="double-card-top">
-                <div class="double-card-item">
-                    <div class="count-icon">📊</div>
-                    <div>
-                        <h2>@Model.GoalCount</h2>
-                        <p>Goals</p>
-                    </div>
-                </div>
-                <div class="double-card-divider"></div>
-                <div class="double-card-item">
-                    <div class="count-icon">📑</div>
-                    <div>
-                        <h2>@Model.TargetCount</h2>
-                        <p>Targets</p>
-                    </div>
-                </div>
-            </div>
-            <div class="double-card-footer">
-                SDGs
-            </div>
-        </div>
-        <div class="double-count-card card-red">
-            <div class="double-card-top">
-                <div class="double-card-item">
-                    <div class="count-icon">📊</div>
-                    <div>
-                        <h2>@Model.PillarCount</h2>
-                        <p>Themes</p>
-                    </div>
-                </div>
-                <div class="double-card-divider"></div>
-                <div class="double-card-item">
-                    <div class="count-icon">📑</div>
-                    <div>
-                        <h2>@Model.SubPillarCount</h2>
-                        <p>SubThemes</p>
-                    </div>
-                </div>
-            </div>
-            <div class="double-card-footer">
-                Viksit Rajasthan@2047
-            </div>
-        </div>
-    </div>
-</div>    
 </section>
 
 <div class="container-custom">
@@ -883,155 +883,22 @@
 <!-- ========================================= -->
 <!-- BEST PRACTICES PAGE -->
 <!-- ========================================= -->
-<section class="">
-    <div class="container-custom">
+
+<section class="best-practice-page d-none" id="bestPracticeSection">
+    <div class="container">
         <div class="section-heading-box">
             <h2 class="section-title">
                 Best Practices
             </h2>
             <span class="practice-count" id="practiceCount">
-
+                16 Results Found
             </span>
         </div>
 
         <div class="row g-4" id="coverPageContainer">
         </div>
-
-        <!--<div class="row g-4">-->
-        <!-- PRACTICE CARD -->
-        <!--<div class="col-lg-4 col-md-6">
-            <div class="practice-card">
-                <div class="practice-image-box">
-                    <img src="/public/img/homepage/sector_wheel/image_7_grad.png"
-                         class="practice-image">
-                </div>
-                <div class="practice-body">
-                    <span class="practice-sector">
-                        Skilling & Labour Welfare
-                    </span>
-                    <h3 class="practice-title">
-                        Digital Livelihood Training Program
-                    </h3>
-                    <p class="practice-desc">
-                        Empowering youth through skill development
-                        and digital learning initiatives in rural areas.
-                    </p>
-                    <div class="practice-footer">
-                        <span>
-                            Jaipur
-                        </span>
-                        <a href="#"
-                           class="read-more-btn">
-                            Read More
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>-->
-        <!-- PRACTICE CARD -->
-        <!--<div class="col-lg-4 col-md-6">
-
-            <div class="practice-card">
-
-                <div class="practice-image-box">
-
-                    <img src="/public/img/homepage/sector_wheel/image_5_grad.png"
-                         class="practice-image">
-
-                </div>
-
-                <div class="practice-body">
-
-                    <span class="practice-sector">
-                        Health & Nutrition
-                    </span>
-
-                    <h3 class="practice-title">
-                        Community Nutrition Initiative
-                    </h3>
-
-                    <p class="practice-desc">
-
-                        Strengthening nutrition services for women
-                        and children through local partnerships.
-
-                    </p>
-
-                    <div class="practice-footer">
-
-                        <span>
-                            Udaipur
-                        </span>
-
-                        <a href="#"
-                           class="read-more-btn">
-                            Read More
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>-->
-        <!-- PRACTICE CARD -->
-        <!--<div class="col-lg-4 col-md-6">
-
-                <div class="practice-card">
-
-                    <div class="practice-image-box">
-
-                        <img src="/public/img/homepage/sector_wheel/image_3_grad.png"
-                             class="practice-image">
-
-                    </div>
-
-                    <div class="practice-body">
-
-                        <span class="practice-sector">
-                            Education
-                        </span>
-
-                        <h3 class="practice-title">
-                            Smart Classroom Transformation
-                        </h3>
-
-                        <p class="practice-desc">
-
-                            Enhancing learning outcomes through
-                            digital classrooms and innovative teaching.
-
-                        </p>
-
-                        <div class="practice-footer">
-
-                            <span>
-                                Kota
-                            </span>
-
-                            <a href="#"
-                               class="read-more-btn">
-                                Read More
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>-->
-
     </div>
-
 </section>
-
-<!-- ========================================= -->
-<!-- CSS -->
-<!-- ========================================= -->
 
 <style nonce="@nonce">
     .margin-top-new {

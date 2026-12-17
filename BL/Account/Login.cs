@@ -38,14 +38,11 @@ namespace BL.Account
                 var lr = new loginModels.login_result();
                 if (!string.IsNullOrEmpty(lc.Username) && string.IsNullOrEmpty(lc.Password))
                 {
-
                     return new loginModels.login_result()
                     {
                         isAuthenticate = false,
                         message = "Please enter all required details"
-
                     };
-
                 }
                 List<SqlParameter> param = new List<SqlParameter>();
                 param.Add(new SqlParameter("@ssoid", lc.Username));
@@ -59,7 +56,7 @@ namespace BL.Account
                         isAuthenticate = true,
                         message = "Login Successfully",
                         user = ds.Tables[0].AsEnumerable().Select(x => new loginModels.UserDetailsData
-                        {                          
+                        {
                             userId = x["UserId"] == DBNull.Value ? 0 : Convert.ToInt32(x["UserId"]),
                             displayname = x["DisplayName"] == DBNull.Value ? "" : Convert.ToString(x["DisplayName"]),
                             name = x["Name"] == DBNull.Value ? "" : Convert.ToString(x["Name"]),
@@ -78,6 +75,8 @@ namespace BL.Account
                             groupId = x["GroupId"] == DBNull.Value ? 0 : Convert.ToInt32(x["GroupId"]),
                             FinancialYear = x["FinancialYear"] == DBNull.Value ? 0 : Convert.ToInt32(x["FinancialYear"]),
                             FinancialYeartext = x["FinancialYearText"] == DBNull.Value ? "" : Convert.ToString(x["FinancialYeartext"]),
+                            EntityDisplayName = x["EntityDisplayName"] == DBNull.Value ? "" : Convert.ToString(x["EntityDisplayName"]),
+
                         }).FirstOrDefault(),
                     };
                 }
@@ -96,7 +95,6 @@ namespace BL.Account
                 {
                     isAuthenticate = false,
                     message = "Something wents wrong!",
-
                 };
             }
         }
@@ -106,9 +104,10 @@ namespace BL.Account
             identity = new ClaimsIdentity(new[]
                 {
             new Claim(ClaimTypes.Name,ud.name),
-            new Claim(ClaimTypes.Role,ud.role),            
+            new Claim(ClaimTypes.Role,ud.role),
             new Claim("UserId",ud.userId.ToString()),
             new Claim("UserName",ud.name.ToString()),
+            new Claim("DisplayName",ud.displayname.ToString()),
             //new Claim("DistrictId",ud.districtId.ToString()),
             //new Claim("DistrictName",ud.districtName.ToString()),
             new Claim("AgencyId",ud.agencyId.ToString()),
@@ -148,12 +147,10 @@ namespace BL.Account
             var lr = new loginModels.loginResult();
             if (!string.IsNullOrEmpty(lc.Username) && string.IsNullOrEmpty(lc.Password))
             {
-
                 return new loginModels.loginResult()
                 {
                     isAuthenticate = false,
                     message = "Please enter all required details"
-
                 };
             }
             try
@@ -165,7 +162,6 @@ namespace BL.Account
                 //DataTable dataTable = adminDal.SDG_Check_User_Login_CredentialSSOID(UserDetails_Entity);
                 if (ds.Tables.Count > 0)
                 {
-
                     return new loginModels.loginResult()
                     {
                         isAuthenticate = true,
@@ -183,7 +179,6 @@ namespace BL.Account
                             welcomeName = x["WELCOMENAME"] == DBNull.Value ? "" : Convert.ToString(x["WELCOMENAME"]),
                             ssoid = x["SSOID"] == DBNull.Value ? "" : Convert.ToString(x["SSOID"]),
                         }).FirstOrDefault(),
-
                     };
                 }
                 else
@@ -192,9 +187,7 @@ namespace BL.Account
                     {
                         isAuthenticate = false,
                         message = "Login failed. Username or password is incorrect!",
-
-                    };
-                }
+                    };                }
             }
             catch (Exception ex)
             {
@@ -202,7 +195,6 @@ namespace BL.Account
                 {
                     isAuthenticate = false,
                     message = "Something wents wrong!",
-
                 };
             }
         }
@@ -230,12 +222,13 @@ namespace BL.Account
             }
             //}
         }
-        public async Task<string> userAuthenticate_getPassword(string username) {
+        public async Task<string> userAuthenticate_getPassword(string username)
+        {
             try
             {
-                var lr = new loginModels.login_result();                
+                var lr = new loginModels.login_result();
                 List<SqlParameter> param = new List<SqlParameter>();
-                param.Add(new SqlParameter("@Username", username));                
+                param.Add(new SqlParameter("@Username", username));
                 DataSet ds = await _iSql.ExecuteProcedure("sp_Login_getPassword", param.ToArray());
                 if (Convert.ToInt32(ds.Tables[0].Rows[0]["StatusCode"]) == 1)
                 {

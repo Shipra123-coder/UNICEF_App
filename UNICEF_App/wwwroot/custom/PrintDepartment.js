@@ -418,13 +418,14 @@ var printDepartmentReport = {
         var notStarted = Number(counts.notStarted) || 0;
         var ongoing = Number(counts.ongoing) || 0;
 
-        var chartData = [completed, discontinued, notStarted, ongoing];
-        var labels = ['Completed', 'Discontinued', 'Not Started', 'Ongoing'];
+        var chartData = [ongoing, completed, notStarted,discontinued];
+        var labels = ['Ongoing', 'Completed','Not Started', 'Discontinued' ];
         var colors = [
+            '#22c55e',  // Ongoing (Green)
             '#2563eb', // Completed (Blue)
-            '#64748b', // Discontinued (Slate/Grey)
             '#ef4444', // Not Started (Red)
-            '#22c55e'  // Ongoing (Green)
+            '#64748b', // Discontinued (Slate/Grey)         
+           
         ];
 
         // ==========================================

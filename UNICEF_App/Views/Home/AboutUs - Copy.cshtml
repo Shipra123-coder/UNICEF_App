@@ -1,0 +1,308 @@
+﻿@{
+    ViewData["Title"] = "About Us";
+    Layout = "~/Views/Shared/_LayoutPublic.cshtml";
+}
+@{
+    var nonce = Context.Items["CSPNonce"]?.ToString();
+}
+<style type="text/css" nonce="@nonce">
+    /* --- About Us Exact Content Layout --- */
+.un-aboutus-page {
+    color: #1e293b;
+}
+
+.un-page-hero {
+    background: linear-gradient(135deg, #002147 0%, #003b73 65%, #00509d 100%);
+    color: #ffffff;
+    padding: 46px 0 54px;
+    position: relative;
+    overflow: hidden;
+}
+
+.un-page-hero::after {
+    content: "";
+    position: absolute;
+    right: -70px;
+    bottom: -90px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.un-breadcrumb .breadcrumb-item a {
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+    font-size: 0.88rem;
+}
+
+.un-breadcrumb .breadcrumb-item.active,
+.un-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.88rem;
+}
+
+.un-hero-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffd166;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    padding: 5px 14px;
+    border-radius: 50px;
+}
+
+.un-hero-title {
+    font-size: 2.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+.un-soft-bg {
+    background-color: #f4f8fb;
+}
+
+/* White Editorial Container */
+.un-content-sheet {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #002855;
+    border-radius: 16px;
+    padding: 40px 44px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.un-eyebrow {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #003f7f;
+}
+
+.un-sdg-pill {
+    background: #eef5fc;
+    color: #002855;
+    border: 1px solid #cbd5e1;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.un-prose-block p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: #334155;
+    text-align: justify;
+    margin-bottom: 1.25rem;
+}
+
+/* Callout Box for Platform Architecture */
+.un-callout-panel {
+    background: #f8fafc;
+    border-left: 4px solid #f97316;
+    border-top: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    border-radius: 0 12px 12px 0;
+    padding: 24px 28px;
+}
+
+.un-callout-panel p {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: #1e293b;
+    text-align: justify;
+}
+
+/* Side-by-Side Activity Cards */
+.un-activity-card {
+    background: #ffffff;
+    border: 1px solid #dbe4ee;
+    border-top: 4px solid #003f7f;
+    border-radius: 12px;
+    padding: 26px 28px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+}
+
+.un-activity-card-green {
+    border-top-color: #16a34a;
+}
+
+.un-list-lead {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #002855;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.un-check-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.un-check-list li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    line-height: 1.68;
+    color: #334155;
+}
+
+.un-check-list li:last-child {
+    margin-bottom: 0;
+}
+
+.un-check-list li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #16a34a;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Closing Impact Banner */
+.un-closing-banner {
+    background: linear-gradient(135deg, #002855 0%, #003f7f 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 22px 28px;
+}
+
+.un-closing-banner p {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+/* Responsive */
+@@media (max-width: 767.98px) {
+    .un-content-sheet {
+        padding: 24px 20px;
+    }
+
+    .un-prose-block p,
+    .un-callout-panel p {
+        text-align: left;
+    }
+
+    .un-hero-title {
+        font-size: 1.7rem;
+    }
+}
+</style>
+
+<div class="un-aboutus-page">
+    <!-- Hero Header -->
+    <section class="un-page-hero">
+        <div class="container-fluid cmpad position-relative z-1">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb un-breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">About Us</li>
+                </ol>
+            </nav>
+            <span class="un-hero-tag">PROGRAM COOPERATION AND STRATEGIC PARTNERSHIP PLATFORM</span>
+            <h1 class="un-hero-title mt-2 mb-0">About Us</h1>
+        </div>
+    </section>
+
+    <!-- Main Exact Content Section -->
+    <section class="py-5 un-soft-bg">
+        <div class="container-fluid cmpad">
+            <div class="row justify-content-center">
+                <div class="col-lg-11 col-xl-10">
+                    <div class="un-content-sheet">
+
+                        <!-- Top Accent Bar -->
+                        <div class="un-sheet-header d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
+                            <span class="un-eyebrow mb-0">GOVERNMENT OF RAJASTHAN &bull; UNITED NATIONS SYSTEM</span>
+                            <span class="un-sdg-pill">SDG 17 &bull; Partnerships for the Goals</span>
+                        </div>
+
+                        <!-- Opening Context Paragraphs -->
+                        <div class="un-prose-block">
+                            <p>
+                                The United Nations system has been a longstanding and trusted partner to the Government of India and State Governments, supporting inclusive, equitable and sustainable development across sectors. In Rajasthan, the State government has maintained a mature and constructive engagement with multiple United Nations agencies across key sectors including health, nutrition, education, child protection, water and sanitation, skill, adolescent &amp; youth empowerment, climate resilience, social protection and public finance.
+                            </p>
+
+                            <p>
+                                Most of the engagements between the line departments and the UN agencies were bilateral and sector-specific. The cumulative contribution of the UN system across sectors and geographies was not consolidated in a unified framework. Upstream reforms, digital system strengthening, public finance advisory, policy support and innovations were often operated within departmental silos. There were Multi-dimensional challenges such as malnutrition, adolescent development, climate vulnerability, disability inclusion and social protection coverage, which require stronger cross-sector alignment and structured policy dialogue.
+                            </p>
+
+                            <p>
+                                Considering the problems and challenges faced in reporting, reviewing and for evidence-based policy planning, the Government of Rajasthan decided to develop an integrated Dashboard/Platform to enhance coherence and convergence of government–UN collaboration.
+                            </p>
+                        </div>
+
+                        <!-- Highlighted Institutional Note -->
+                        <div class="un-callout-panel my-4">
+                            <p class="mb-3">
+                                This ‘Program Cooperation and Strategic Partnership Platform’ is developed as an initiative by the SDGs Coordination &amp; Acceleration Centre (SDGCAC) in Directorate of Economics &amp; Statistics in collaboration the UNICEF. This Dashboard is an example of the spirit and targets of SDG 17 (Partnerships for the Goals). This platform intended as a review, monitoring or regulatory mechanism. Rather, it is also envisioned as a facilitative and strategic partnership architecture.
+                            </p>
+                            <p class="mb-0">
+                                This Platform seeks to institutionalize a structured, State government-led process for documenting, aligning and leveraging all UN-supported engagements in the State. The emphasis is on strengthening systems and enhancing policy coherence rather than duplicating monitoring functions.
+                            </p>
+                        </div>
+
+                        <!-- Two Structured Activity Cards -->
+                        <div class="row g-4 my-2">
+                            <!-- Box 1: Major Activities Covered -->
+                            <div class="col-lg-6 d-flex">
+                                <div class="un-activity-card w-100">
+                                    <p class="un-list-lead">
+                                        Presently, major activities are being covered by this platform:
+                                    </p>
+                                    <ul class="un-check-list mb-0">
+                                        <li>Align UN-supported engagements with SDGs targets and Viksit Rajasthan@2047 priorities.</li>
+                                        <li>Provide a consolidated view of cumulative UN-supported engagements.</li>
+                                        <li>Promote convergence across departments for multi-sectoral challenges.</li>
+                                        <li>Position Rajasthan as a national exemplar of upstream and catalytic State Government – UN system cooperation.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Box 2: SDGCAC Anchored Activities -->
+                            <div class="col-lg-6 d-flex">
+                                <div class="un-activity-card un-activity-card-green w-100">
+                                    <p class="un-list-lead">
+                                        This platform is anchored by SDGs Coordination &amp; Acceleration Centre within the Directorate of Economics and Statistics. It is conducting following activities:
+                                    </p>
+                                    <ul class="un-check-list mb-0">
+                                        <li>Maintain a consolidated digital repository of Government–UN engagements.</li>
+                                        <li>Map interventions against SDGs goals and targets.</li>
+                                        <li>Generate analytical briefs identifying convergence opportunities and scalable innovations.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Closing Impact Banner -->
+                        <div class="un-closing-banner mt-4">
+                            <p class="mb-0">
+                                This Portal is enhancing transparency, ensure uniformity in reporting and significantly reduce the need for ad-hoc information requests from departments and development partners.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

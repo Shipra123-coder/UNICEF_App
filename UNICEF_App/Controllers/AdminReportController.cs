@@ -1,8 +1,10 @@
 ﻿using BL.Dashboard;
 using BL.Report;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using System.Data;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace UNICEF_App.Controllers
 {    
@@ -225,12 +227,12 @@ namespace UNICEF_App.Controllers
         {
             try
             {
-                var departmentId = User.FindFirst("DepartmentId")?.Value;
+                //var departmentId = User.FindFirst("DepartmentId")?.Value;
                 //if (string.IsNullOrEmpty(userId))
                 //{
                 //    userId = User.FindFirst("DepartmentId")?.Value ?? User.FindFirst("DeptId")?.Value;
                 //}
-                string finalData = await _iDepartmentReportService.ReportAnalize(departmentId, agencyId, sectorId, activityGuid);
+                string finalData = await _iDepartmentReportService.ReportAnalize(null, agencyId, sectorId, activityGuid);
 
                 return Content(finalData, "application/json");
             }
@@ -313,6 +315,44 @@ namespace UNICEF_App.Controllers
                 };
 
                 return Json(response);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { success = false, message = ex.Message });
+            }
+        }
+        #endregion
+        #region DES Report
+        public IActionResult Reports()
+        {
+            //var agencyIdClaim = Convert.ToInt32(User.FindFirst("AgencyId")?.Value);
+            //ViewBag.AgencyId = agencyIdClaim;
+            return View();
+        }
+        public async Task<IActionResult> GetReports(string? agencyId, string? deptId, string? sectorId, string? activityGuid = null)
+        {
+            try
+            {
+                // 1. Activities ka raw JSON string get karein
+                var jsonResult = await _iDepartmentReportService.ReportAnalize(deptId, agencyId, sectorId, activityGuid);
+
+                // 2. Dashboard Service se Summary Counts fetch karein
+                object summaryCounts = null;
+                //if (agencyId != null)
+                //{
+                    summaryCounts = await _iDepartmentReportService.GetAllCountsWithFilters(deptId, agencyId, sectorId, activityGuid);
+                //}
+
+                // 3. Raw jsonResult ko object me deserialize karein taaki combine karte waqt string escape (\") na ho
+                var activitiesData = System.Text.Json.JsonSerializer.Deserialize<object>(jsonResult);
+
+                // 4. Activities aur Summary counts ko combine object me return karein
+                var response = new
+                {
+                    activities = activitiesData,
+                    summary = summaryCounts
+                };
+                return Json(response);    
             }
             catch (Exception ex)
             {

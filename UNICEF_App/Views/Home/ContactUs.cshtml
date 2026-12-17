@@ -70,7 +70,7 @@
     <!-- Tabs Navigation -->
     <ul class="nav nav-pills justify-content-center mb-4" id="contactTab">
         <li class="nav-item">
-            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#stateTab">State Level</button>
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#stateTab">State</button>
         </li>
         <li class="nav-item">
             <button class="nav-link" data-bs-toggle="pill" data-bs-target="#departmentTab">Departments</button>
@@ -81,429 +81,126 @@
     </ul>
 
     <div class="tab-content">
-
-        <!-- STATE LEVEL -->
-
+        <!-- 1. STATE LEVEL TAB -->
         <div class="tab-pane fade show active" id="stateTab">
-
             <div class="row g-4">
-
-                <!-- Officer 1 -->
-                <div class="col-12">
-                    <div class="contact-card">
-
-                        <div class="contact-body d-flex align-items-center">
-
-                            <div class="me-4">
-                                <img src="/vertical/assets/images/avatars/avatar-admin.png"
-                                     class="rounded-circle border"
-                                     width="80"
-                                     height="80"
-                                     alt="Officer">
-                            </div>
-
-                            <div class="flex-grow-1">
-
-                                <h5 class="text-primary mb-2">
-                                    Dr. Ravi Kumar Surpur, IAS
-                                </h5>
-
-                                <p class="fw-bold mb-2">
-                                    Secretary (Planning and Statistics)
-                                </p>
-
-                                <div class="row">
-
-                                    <div class="col-md-4">
-                                        <strong>Office Landline No. :</strong>
-                                        0141-2227004
+                @if (Model.StateLevelContacts != null && Model.StateLevelContacts.Any())
+                {
+                    foreach (var contact in Model.StateLevelContacts)
+                    {
+                        <div class="col-12">
+                            <div class="contact-card">
+                                <div class="contact-body d-flex align-items-center">
+                                    <div class="me-4">
+                                        <img src="@(!string.IsNullOrEmpty(contact.PhotoUrl) ? contact.PhotoUrl : "/vertical/assets/images/avatars/avatar-admin.png")"
+                                             class="rounded-circle border" width="80" height="80" alt="Officer"
+                                             onerror="this.src='/vertical/assets/images/avatars/avatar-admin.png';">
                                     </div>
-
-                                    <div class="col-md-4">
-                                        <strong>Office I.P. Number :</strong>
-                                        21445
+                                    <div class="flex-grow-1">
+                                        <h5 class="text-primary mb-2">@contact.OfficerName</h5>
+                                        <p class="fw-bold mb-2">@contact.Designation</p>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <strong>Office Landline No. :</strong> @(contact.OfficeLandline ?? "N/A")
+                                            </div>
+                                            <div class="col-md-4">
+                                                <strong>Office I.P. Number :</strong> @(contact.OfficeIpNumber ?? "N/A")
+                                            </div>
+                                        </div>
+                                        <p class="mt-2 mb-0">
+                                            <strong>E-Mail ID :</strong> @contact.EmailId
+                                        </p>
                                     </div>
-
                                 </div>
-
-                                <p class="mt-2 mb-0">
-                                    <strong>E-Mail ID :</strong>
-                                    secretary[dot]plan[at]rajasthan[dot]gov[dot]in
-                                </p>
-
                             </div>
-
                         </div>
-
-                    </div>
-                </div>
-
-                <!-- Officer 2 -->
-                <div class="col-12">
-                    <div class="contact-card">
-
-                        <div class="contact-body d-flex align-items-center">
-
-                            <div class="me-4">
-                                <img src="/vertical/assets/images/avatars/avatar-admin.png"
-                                     class="rounded-circle border"
-                                     width="80"
-                                     height="80"
-                                     alt="Officer">
-                            </div>
-
-                            <div class="flex-grow-1">
-
-                                <h5 class="text-primary mb-2">
-                                    Sh. Vinesh Singhvi
-                                </h5>
-
-                                <p class="fw-bold mb-2">
-                                    Director & Joint Secretary, DES
-                                </p>
-
-                                <div class="row">
-
-                                    <div class="col-md-4">
-                                        <strong>Office Landline No. :</strong>
-                                        0141-2222740
-                                    </div>
-
-                                    <div class="col-md-4">
-                                        <strong>Office I.P. Number :</strong>
-                                        23340
-                                    </div>
-
-                                </div>
-
-                                <p class="mt-2 mb-0">
-                                    <strong>E-Mail ID :</strong>
-                                    dir[dot]des[at]rajasthan[dot]gov[dot]in
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Officer 3 -->
-                <div class="col-12">
-                    <div class="contact-card">
-
-                        <div class="contact-body d-flex align-items-center">
-
-                            <div class="me-4">
-                                <img src="/vertical/assets/images/avatars/avatar-admin.png"
-                                     class="rounded-circle border"
-                                     width="80"
-                                     height="80"
-                                     alt="Officer">
-                            </div>
-
-                            <div class="flex-grow-1">
-
-                                <h5 class="text-primary mb-2">
-                                    Dr. Praveen Kumar
-                                </h5>
-
-                                <p class="fw-bold mb-2">
-                                    Assistant Director (SDG)
-                                </p>
-
-                                <div class="row">
-
-                                    <div class="col-md-4">
-                                        <strong>Office Landline No. :</strong>
-                                        0141-2923370
-                                    </div>
-
-                                    <div class="col-md-4">
-                                        <strong>Office I.P. Number :</strong>
-                                        23370
-                                    </div>
-
-                                </div>
-
-                                <p class="mt-2 mb-0">
-                                    <strong>E-Mail ID :</strong>
-                                    ddsdg[dot]des[at]rajasthan[dot]gov[dot]in
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-                </div>
-
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center text-muted"><p>No State Level Contacts found.</p></div>
+                }
             </div>
-
         </div>
 
-        <!-- DEPARTMENT -->
-
+        <!-- 2. DEPARTMENT TAB -->
         <div class="tab-pane fade" id="departmentTab">
-
             <div class="table-responsive">
-
                 <table class="table table-hover table-bordered align-middle">
-
                     <thead class="table-primary">
                         <tr>
                             <th>Department</th>
                             <th>Officer</th>
                             <th>Email</th>
-                            <th>Phone</th>
-                            <th>Location</th>
+                            <th>Phone (Landline/IP/Mobile)</th>
                         </tr>
                     </thead>
-
                     <tbody>
-
-                        <tr>
-                            <td>Department of Health</td>
-                            <td>Smt. Gayatri A. Rathore</td>
-                            <td>phs@rajasthan.gov.in</td>
-                            <td>0141-2227389</td>
-                            <td>Jaipur, Rajasthan</td>
-                        </tr>
-
-                        <tr>
-                            <td>Department of Education</td>
-                            <td>Shri Sita Ram Jat</td>
-                            <td>dir.dse@rajasthan.gov.in</td>
-                            <td>0141-2522238</td>
-                            <td>Jaipur, Rajasthan</td>
-                        </tr>
-
-                        <tr>
-                            <td>Department of UDH</td>
-                            <td>Sh. Devendra Gupta</td>
-                            <td>cehqudh@rajasthan.gov.in</td>
-                            <td>0141-2821577</td>
-                            <td>Jaipur, Rajasthan</td>
-                        </tr>
-
-                        <tr>
-                            <td>Department of Women and Child Development</td>
-                            <td>Ms. Rakesh Rajoriya</td>
-                            <td>commissionerwe.wcd@rajasthan.gov.in</td>
-                            <td>0141-2716400</td>
-                            <td>Jaipur, Rajasthan</td>
-                        </tr>
-
-                        <tr>
-                            <td>Department of Tourism</td>
-                            <td>Ms. Rukmani Riar, IAS</td>
-                            <td>director.tourism@rajasthan.gov.in</td>
-                            <td>0141-2822800</td>
-                            <td>Jaipur, Rajasthan</td>
-                        </tr>
-
-                        <tr>
-                            <td>Department of Youth and Sports</td>
-                            <td>Mr. Vikash Sharma</td>
-                            <td>rssc.it@rajasthan.gov.in</td>
-                            <td>0141-226961</td>
-                            <td>Jaipur, Rajasthan</td>
-                        </tr>
-
-                        <tr>
-                            <td>Department of Food and Civil Supply</td>
-                            <td>Shri Sita Ram Jat</td>
-                            <td>dir.dse@rajasthan.gov.in</td>
-                            <td>0141-2522239</td>
-                            <td>Jaipur, Rajasthan</td>
-                        </tr>
-
+                        @if (Model.DepartmentContacts != null && Model.DepartmentContacts.Any())
+                        {
+                            foreach (var dept in Model.DepartmentContacts)
+                            {
+                                <tr>
+                                    <!-- अगर Department Name है तो दिखाएं, नहीं तो N/A -->
+                                    <td><span class="fw-bold text-primary">@(dept.Department?.DepartmentName ?? "N/A")</span></td>
+                                    <td>
+                                        <span class="fw-bold">@dept.OfficerName</span><br />
+                                        <small class="text-muted">@dept.Designation</small>
+                                    </td>
+                                    <td><a href="mailto:@dept.EmailId">@dept.EmailId</a></td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(dept.OfficeLandline))
+                                        {<span><i class="fa fa-phone me-1"></i> @dept.OfficeLandline <br /></span>}
+                                        @if (!string.IsNullOrEmpty(dept.OfficeIpNumber))
+                                        {<span><i class="fa fa-phone me-1"></i> IP: @dept.OfficeIpNumber <br /></span>}
+                                        @if (!string.IsNullOrEmpty(dept.Mobile))
+                                        {<span><i class="fa fa-mobile me-1"></i> @dept.Mobile</span>}
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td colspan="4" class="text-center text-muted">No Department Contacts found.</td></tr>
+                        }
                     </tbody>
-
                 </table>
-
             </div>
-
         </div>
 
-        <!-- AGENCY TAB -->
+        <!-- 3. AGENCY TAB -->
         <div class="tab-pane fade" id="agencyTab">
-
             <div class="row g-4">
-
-                <!-- UNDP -->
-                <div class="col-md-4">
-                    <div class="agency-card h-100">
-                        <img src="/public/img/Agency_logo/UNDP.png" class="agency-logo" alt="UNDP">
-
-                        <h5>UNDP</h5>
-
-                        <p><strong>Mr. Abhimanyu Saxena</strong></p>
-
-                        <p>OIC, Health and Governance</p>
-
-                        <p>📍 New Delhi</p>
-
-                        <p>📧 Abhimanyu.saxena@undp.org</p>
-
-                        <p>📞 +91 9650448821</p>
-                    </div>
-                </div>
-
-                <!-- UNFPA -->
-                <div class="col-md-4">
-                    <div class="agency-card h-100">
-                        <img src="/public/img/Agency_logo/UNFPA.png" class="agency-logo" alt="UNFPA">
-
-                        <h5>UNFPA</h5>
-
-                        <p><strong>Deepesh Gupta</strong></p>
-
-                        <p>State Representative</p>
-
-                        <p>📍 Jaipur, Rajasthan</p>
-
-                        <p>📧 dgupta@unfpa.org</p>
-
-                        <p>📞+91 9910205481</p>
-                    </div>
-                </div>
-
-                <!-- UNICEF -->
-                <div class="col-md-4">
-                    <div class="agency-card h-100">
-                        <img src="/public/img/Agency_logo/UNICEF.png" class="agency-logo" alt="UNICEF">
-
-                        <h5>UNICEF</h5>
-
-                        <p><strong>Shafqat Hussain</strong></p>
-
-                        <p>Social Policy Expert</p>
-
-                        <p>📍 Jaipur, Rajasthan</p>
-
-                        <p>📧 shhussain@unicef.org</p>
-
-                        <p>📞 +91 7024148144</p>
-                    </div>
-                </div>
-
-                <!-- UNIDO -->
-                <div class="col-md-4">
-                    <div class="agency-card h-100">
-                        <img src="/public/img/Agency_logo/UNIDO.png" class="agency-logo" alt="UNIDO">
-
-                        <h5>UNIDO</h5>
-
-                        <p><strong>Mr. Sameer Saraswat</strong></p>
-
-                        <p>Urban Technology and Investment Specialist</p>
-
-                        <p>📍 New Delhi</p>
-
-                        <p>📧 s.saraswat@unido.org</p>
-
-                        <p>📞 +91 9998886818</p>
-                    </div>
-                </div>
-
-                <!-- UN Women -->
-                <div class="col-md-4">
-                    <div class="agency-card h-100">
-                        <img src="/public/img/Agency_logo/UN_WOMEN.png" class="agency-logo" alt="UN Women">
-
-                        <h5>UN Women</h5>
-
-                        <p><strong>Dr. Mukta Arora</strong></p>
-
-                        <p>Technical Consultant</p>
-
-                        <p>📍 New Delhi</p>
-
-                        <p>📧 mukta.arora@unwomen.org</p>
-
-                        <p>📞 +91 9414070098</p>
-                    </div>
-                </div>
-
-                <!-- UNESCO -->
-                <div class="col-md-4">
-                    <div class="agency-card h-100">
-                        <img src="/public/img/Agency_logo/UNESCO.png" class="agency-logo" alt="UNESCO">
-
-                        <h5>UNESCO</h5>
-
-                        <p><strong>Mr. Ankush Seth</strong></p>
-
-                        <p>Programme Officer</p>
-
-                        <p>📍 New Delhi</p>
-
-                        <p>📧 a.seth@unesco.org</p>
-
-                        <p>📞 +91 9870557902</p>
-                    </div>
-                </div>
-
-                <!-- UNV -->
-                <div class="col-md-4">
-                    <div class="agency-card h-100">
-                        <img src="/public/img/Agency_logo/UN_VOLUNTEERS.png" class="agency-logo" alt="UNV">
-
-                        <h5>UNV</h5>
-
-                        <p><strong>Mr. Tarun Joshi</strong></p>
-
-                        <p>District Youth Officer</p>
-
-                        <p>📍 Sikar, Rajasthan</p>
-
-                        <p>📧 tarun.joshi@undp.org</p>
-
-                        <p>📞 +91 7727972414</p>
-                    </div>
-                </div>
-
-                <!-- WFP -->
-                <div class="col-md-4">
-                    <div class="agency-card h-100">
-                        <img src="/public/img/Agency_logo/WFP.png" class="agency-logo" alt="WFP">
-
-                        <h5>WFP</h5>
-
-                        <p><strong>Ankit Sood</strong></p>
-
-                        <p>Head, Supply Chain & PDS Unit</p>
-
-                        <p>📍 New Delhi</p>
-
-                        <p>📧 Ankit.sood@wfp.org</p>
-
-                        <p>📞 +91 9871535111</p>
-                    </div>
-                </div>
-
-                <!-- UN Habitat -->
-                <div class="col-md-4">
-                    <div class="agency-card h-100">
-                        <img src="/public/img/Agency_logo/UN_HABITAT.png" class="agency-logo" alt="UN-Habitat">
-
-                        <h5>UN-Habitat</h5>
-
-                        <p><strong>Ms. Parul Agarwala</strong></p>
-
-                        <p>India Program Coordinator</p>
-
-                        <p>📍 Delhi</p>
-
-                        <p>📧 Parul.agarwala@un.org</p>
-
-                        <p>📞 +91 9205257406</p>
-                    </div>
-                </div>
-
+                @if (Model.AgencyContacts != null && Model.AgencyContacts.Any())
+                {
+                    foreach (var agency in Model.AgencyContacts)
+                    {
+                        <div class="col-md-4">
+                            <div class="agency-card h-100">
+                                <img src="@(!string.IsNullOrEmpty(agency.Agency?.LogoURL) ? agency.Agency?.LogoURL : "/public/img/Agency_logo/default-agency.png")"
+                                     class="agency-logo" alt="@(agency.Agency?.AgencyName ?? "Agency")"
+                                     onerror="this.src='/public/img/Agency_logo/default-agency.png';">
+
+                                <h5>@(agency.Agency?.AgencyName ?? "N/A")</h5>
+                                <p><strong>@agency.OfficerName</strong></p>
+                                <p class="text-muted small">@agency.Designation</p>
+                                <p class="text-muted small">📍@agency.Address</p>
+                                <hr />
+                                <p class="mb-1 text-start"><i class="fa fa-envelope text-primary me-2"></i> @agency.EmailId</p>
+
+                                @if (!string.IsNullOrEmpty(agency.OfficeLandline) || !string.IsNullOrEmpty(agency.Mobile))
+                                {
+                                    <p class="mb-0 text-start"><i class="fa fa-phone text-success me-2"></i> @(agency.OfficeLandline ?? agency.Mobile)</p>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center text-muted"><p>No Agency Contacts found.</p></div>
+                }
             </div>
-
         </div>
 
     </div>

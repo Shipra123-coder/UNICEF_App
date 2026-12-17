@@ -120,6 +120,11 @@ namespace MO.Management
         [JsonProperty("Description")]
         public string Description { get; set; }
 
+        [JsonProperty("ShortName")]
+        public string ShortName { get; set; }
+        [JsonProperty("CreatedDate")]
+        public string CreatedDate { get; set; }
+
         [JsonProperty("hasSubActivity")]
         public bool HasSubActivity { get; set; }
 
@@ -159,6 +164,7 @@ namespace MO.Management
         [JsonProperty("taskDetailDescription")]
         public string TaskDetailDescription { get; set; }
 
+
         [JsonProperty("taskStartDate")]
         public string TaskStartDate { get; set; }
 
@@ -181,6 +187,9 @@ namespace MO.Management
 
         [JsonProperty("geoLevelList")]
         public List<GeoLevelDTO> GeoLevelList { get; set; }
+
+        [JsonProperty("associatedAgencies")]
+        public List<AssociatedAgencyDTO> AssociatedAgencies { get; set; }
     }
     public class GeoLevelDTO
     {
@@ -207,6 +216,18 @@ namespace MO.Management
 
         [JsonProperty("cityName")]
         public string CityName { get; set; }
+    }
+
+    public class AssociatedAgencyDTO
+    {
+        [JsonProperty("Id")]
+        public int Id { get; set; }
+
+        [JsonProperty("AgencyId")]
+        public int AgencyId { get; set; }
+
+        [JsonProperty("AgencyName")]
+        public string AgencyName { get; set; }
     }
     #endregion
 
